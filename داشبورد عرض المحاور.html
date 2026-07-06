@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أساسيات استخدام الذكاء الاصطناعي</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f8f9fb; /* لون خلفية رمادي فاتح جداً مريح للعين */
+        }
+        
+        /* حركات الانتقال */
+        .fade-enter {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* تنسيق أزرار القائمة الجانبية */
+        .nav-link {
+            transition: all 0.2s ease;
+        }
+        .nav-link.active {
+            background-color: #072f27;
+            color: #ffffff;
+            font-weight: 700;
+        }
+        .nav-link:not(.active) {
+            color: #4b5563; /* رمادي داكن */
+        }
+        .nav-link:not(.active):hover {
+            background-color: #f3f4f6; /* لون رمادي عند المرور */
+        }
+
+        /* تخصيص شريط التمرير */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background-color: #e5e7eb;
+            border-radius: 10px;
+        }
+
+        /* شكل المخطط البياني في الرئيسية (Donut Chart) */
+        .donut-chart {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: conic-gradient(
+                #072f27 0% 70%,   /* العملي 70% */
+                #c5a059 70% 90%,  /* التوجيه 20% */
+                #e5e7eb 90% 100%  /* النظري 10% */
+            );
+        }
+    </style>
+</head>
+<body class="flex h-screen overflow-hidden text-gray-800">
+
+    <aside class="w-80 bg-white border-l border-gray-100 flex flex-col h-full z-20 shadow-[0_0_15px_rgba(0,0,0,0.03)] flex-shrink-0">
+        
+        <div class="p-8 text-center border-b border-gray-50 flex flex-col items-center">
+            <div class="w-16 h-16 bg-[#072f27] text-white rounded-full flex items-center justify-center text-2xl font-bold mb-4 shadow-md">
+                AI
+            </div>
+            <h1 class="text-[15px] font-bold text-[#072f27] leading-snug">تمكين الموارد البشرية في<br>المؤسسات الحكومية</h1>
+            <p class="text-[11px] text-[#c5a059] mt-1 font-semibold">الجمهورية العربية السورية</p>
+        </div>
+        
+        <nav class="flex-1 overflow-y-auto p-4 space-y-1.5 custom-scrollbar">
+            <button onclick="showSection('home')" id="nav-home" class="nav-link active w-full text-right px-4 py-3.5 rounded-xl flex items-center gap-3 text-sm">
+                <span class="text-lg w-5 text-center">🏠</span> الرئيسية والمنهجية
+            </button>
+            <button onclick="showSection('day1')" id="nav-day1" class="nav-link w-full text-right px-4 py-3.5 rounded-xl flex items-center gap-3 text-sm">
+                <span class="text-lg w-5 text-center">🏛️</span> اليوم 1: مدخل في الذكاء الاصطناعي
+            </button>
+            <button onclick="showSection('day2')" id="nav-day2" class="nav-link w-full text-right px-4 py-3.5 rounded-xl flex items-center gap-3 text-sm">
+                <span class="text-lg w-5 text-center">🛠️</span> اليوم 2: أنواع الذكاء الاصطناعي ولمحة عن التعلم الآلي
+            </button>
+            <button onclick="showSection('day3')" id="nav-day3" class="nav-link w-full text-right px-4 py-3.5 rounded-xl flex items-center gap-3 text-sm">
+                <span class="text-lg w-5 text-center">📐</span> اليوم 3: لمحة عن التكوين الهندسي لأنظمة الذكاء
+            </button>
+            <button onclick="showSection('day4')" id="nav-day4" class="nav-link w-full text-right px-4 py-3.5 rounded-xl flex items-center gap-3 text-sm leading-tight">
+                <span class="text-lg w-5 text-center flex-shrink-0">💼</span> الذكاء الاصطناعي التوليدي وتوظيفها في بيئة العمل
+            </button>
+            <button onclick="showSection('day5')" id="nav-day5" class="nav-link w-full text-right px-4 py-3.5 rounded-xl flex items-center gap-3 text-sm leading-tight">
+                <span class="text-lg w-5 text-center flex-shrink-0">📊</span> اليوم 5: تطبيق عملي على أدوات الذكاء الاصطناعي
+            </button>
+            <button onclick="showSection('day6')" id="nav-day6" class="nav-link w-full text-right px-4 py-3.5 rounded-xl flex items-center gap-3 text-sm leading-tight">
+                <span class="text-lg w-5 text-center flex-shrink-0">⚖️</span> اليوم 6: أخلاقيات وحوكمة الذكاء في المؤسسات
+            </button>
+            
+            <div class="my-4 border-t border-gray-100"></div>
+            
+            <button onclick="showSection('tools')" id="nav-tools" class="nav-link w-full text-right px-4 py-3.5 rounded-xl flex items-center gap-3 text-sm font-bold text-[#c5a059]">
+                <span class="text-lg w-5 text-center">📚</span> مكتبة الأدوات والقاموس
+            </button>
+        </nav>
+<div class="fixed bottom-0 left-0 w-full p-4 border-t border-gray-100 bg-white z-50">
+    <p class="text-[12px] font-bold text-[#002623] text-center tracking-wide">
+        إعداد: م. مهند المعراتي © 2026
+    </p>
+</div>
+    </aside>
+
+    <main class="flex-1 max-h-screen overflow-y-auto p-6 md:p-10 relative">
+        
+        <header class="mb-8 flex flex-col-reverse md:flex-row md:items-start justify-between gap-6">
+            <div class="flex gap-4">
+                <div class="bg-white px-5 py-2.5 rounded-xl shadow-sm border border-gray-100 flex flex-col items-center min-w-[100px]">
+                    <span class="text-[10px] font-bold text-gray-400 mb-1">نمط التدريب</span>
+                    <span class="text-sm font-black text-[#072f27]">عملي تطبيقي</span>
+                </div>
+                <div class="bg-white px-5 py-2.5 rounded-xl shadow-sm border border-gray-100 flex flex-col items-center min-w-[100px]">
+                    <span class="text-[10px] font-bold text-gray-400 mb-1">مدة البرنامج</span>
+                    <span class="text-sm font-black text-[#c5a059]">18 ساعة</span>
+                </div>
+            </div>
+            
+            <div class="text-right">
+                <h2 id="current-title" class="text-3xl font-black text-[#072f27] tracking-tight">الرئيسية والمنهجية</h2>
+                <p id="current-subtitle" class="text-gray-400 text-sm mt-1 font-medium">أساسيات استخدام الذكاء الاصطناعي</p>
+            </div>
+        </header>
+
+        <section id="content-home" class="content-section space-y-6 fade-enter">
+            <div class="bg-[#072f27] text-white p-10 rounded-2xl relative shadow-md flex flex-col items-center text-center">
+                <h3 class="text-2xl md:text-3xl font-bold mb-4">مرحباً بكم في عصر القيادة المعززة تقنياً</h3>
+                <p class="text-gray-200 text-sm md:text-base max-w-3xl leading-relaxed mb-6">هذا البرنامج ليس نظرياً، بل هو محرك إجرائي صُمم لإعادة صياغة العمل الإداري اليومي برفع الكفاءة بنسبة 70%. نحن هنا لتمكينكم من أدوات المستقبل اليوم.</p>
+                <button onclick="showSection('day1')" class="bg-[#c5a059] text-white px-8 py-2.5 rounded-full font-bold text-sm hover:bg-[#b5924f] transition-colors flex items-center gap-2 shadow-lg">
+                    ابدأ الرحلة <span class="bg-white text-[#c5a059] rounded px-1.5 py-0.5 text-xs ml-1">⬅</span>
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-50">
+                    <div class="flex items-center gap-2 mb-6">
+                        <div class="w-1 h-5 bg-[#c5a059] rounded-full"></div>
+                        <h4 class="text-lg font-bold text-[#072f27]">مخرجات التعلم الاستراتيجية</h4>
+                    </div>
+                    <ul class="space-y-4">
+                        <li class="flex gap-3 items-start">
+                            <div class="bg-green-50 text-green-600 w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5 text-xs">✓</div>
+                            <p class="text-sm text-gray-600 leading-relaxed"><strong class="text-gray-800">التأسيس المعرفي:</strong> فهم الفرق الجوهري بين أنواع الذكاء الاصطناعي (الضيق والعام) واستيعاب مفاهيم تعلم الآلة والتعلم العميق بعيداً عن التعقيد التقني.</p>
+                        </li>
+                        <li class="flex gap-3 items-start">
+                            <div class="bg-green-50 text-green-600 w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5 text-xs">✓</div>
+                            <p class="text-sm text-gray-600 leading-relaxed"><strong class="text-gray-800">إدراك آلية العمل:</strong> استيعاب كيف تتحول "البيانات" عبر "الخوارزميات" و"التدريب" إلى "نماذج" قادرة على أداء مهام ذكية.</p>
+                        </li>
+                        <li class="flex gap-3 items-start">
+                            <div class="bg-green-50 text-green-600 w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5 text-xs">✓</div>
+                            <p class="text-sm text-gray-600 leading-relaxed"><strong class="text-gray-800">التمكين الرقمي (الإنتاجية):</strong> القدرة على استخدام الذكاء الاصطناعي التوليدي والنماذج اللغوية (مثل ChatGPT) لتحسين جودة وسرعة العمل المكتبي.</p>
+                        </li>
+                        <li class="flex gap-3 items-start">
+                            <div class="bg-green-50 text-green-600 w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5 text-xs">✓</div>
+                            <p class="text-sm text-gray-600 leading-relaxed"><strong class="text-gray-800">القيادة المسؤولة (الحوكمة):</strong> الوعي الكامل بمخاطر التحيز وكيفية حماية خصوصية البيانات، والالتزام بالاستخدام الآمن والمسؤول.</p>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-50 flex flex-col">
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="w-1 h-5 bg-[#c5a059] rounded-full"></div>
+                        <h4 class="text-lg font-bold text-[#072f27]">منهجية التدريب (70-20-10)</h4>
+                    </div>
+                    <p class="text-sm text-gray-500 mb-8 leading-relaxed">يعتمد البرنامج على التمكين من خلال الممارسة العملية المكثفة بدلاً من التلقي السلبي.</p>
+                    
+                    <div class="flex-1 flex items-center justify-center relative">
+                        <div class="donut-chart relative flex justify-center items-center shadow-inner">
+                            <div class="w-24 h-24 bg-white rounded-full flex flex-col items-center justify-center shadow-sm">
+                                <span class="text-2xl font-black text-[#072f27]">70%</span>
+                                <span class="text-[10px] text-gray-400 font-bold">عملي</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="content-day1" class="content-section hidden space-y-6">
+            <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-50">
+                <p class="text-gray-600 leading-relaxed mb-8">في هذا اليوم، نستكشف المفهوم الحقيقي للذكاء الاصطناعي كمجال علمي يهدف إلى بناء أنظمة قادرة على أداء مهام تتطلب عادةً ذكاءً بشرياً، مثل الإدراك البصري، التعرف على الكلام، واتخاذ القرارات.</p>
+                
+                <div class="flex items-center gap-2 mb-6">
+                    <div class="w-1 h-5 bg-[#c5a059] rounded-full"></div>
+                    <h4 class="text-lg font-bold text-[#072f27]">الأتمتة التقليدية مقابل الذكاء الاصطناعي</h4>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-[#f8f9fb] p-6 rounded-xl border border-gray-100">
+                        <span class="text-xs font-bold text-gray-400 block mb-2 uppercase">البرمجة التقليدية (القواعد)</span>
+                        <p class="font-medium text-gray-700 text-sm">المبرمج يكتب القواعد + يعطي البيانات = يحصل على الإجابات.</p>
+                    </div>
+                    <div class="bg-[#072f27] text-white p-6 rounded-xl shadow-md">
+                        <span class="text-xs font-bold text-[#c5a059] block mb-2 uppercase">الذكاء الاصطناعي (التعلم)</span>
+                        <p class="font-medium text-sm">نعطي النظام الإجابات + البيانات = يستنتج هو "القواعد" بنفسه ليعمل عليها مستقبلاً.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="content-day2" class="content-section hidden space-y-6">
+            <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-50">
+                <p class="text-gray-600 leading-relaxed mb-8">ينقسم الذكاء الاصطناعي بناءً على قدراته، وبناءً على التقنيات المستخدمة في بنائه. دعونا نتعرف على التصنيفات الرئيسية.</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-[#f8f9fb] p-6 rounded-xl border border-gray-100 hover:border-[#072f27] transition-colors">
+                        <span class="text-3xl mb-3 block">🧬</span>
+                        <h5 class="font-bold text-[#072f27] mb-2">الذكاء الاصطناعي (AI)</h5>
+                        <p class="text-xs text-gray-500 leading-relaxed">ينقسم إلى ذكاء ضيق (ANI) متخصص في مهمة واحدة، وذكاء عام (AGI) يوازي قدرات العقل البشري.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl border-2 border-[#c5a059] shadow-sm transform md:-translate-y-2">
+                        <span class="text-3xl mb-3 block">🧠</span>
+                        <h5 class="font-bold text-[#072f27] mb-2">تعلم الآلة (ML)</h5>
+                        <p class="text-xs text-gray-600 leading-relaxed">تفرع من الذكاء الاصطناعي. تمكين الأنظمة من التعلم من البيانات التاريخية والتحسن تلقائياً.</p>
+                    </div>
+                    <div class="bg-[#f8f9fb] p-6 rounded-xl border border-gray-100 hover:border-[#072f27] transition-colors">
+                        <span class="text-3xl mb-3 block">🕸️</span>
+                        <h5 class="font-bold text-[#072f27] mb-2">التعلم العميق (DL)</h5>
+                        <p class="text-xs text-gray-500 leading-relaxed">تقنية متقدمة تحاكي "الشبكات العصبية" في الدماغ للتعامل مع المهام بالغة التعقيد.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="content-day3" class="content-section hidden space-y-6">
+             <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-50">
+                <p class="text-gray-600 leading-relaxed mb-8">كيف يتم بناء هذه الأنظمة من الصفر؟ فهم البنية الهندسية يزيل الغموض التقني ويوضح للمتخذ القرار لماذا تعتبر البيانات هي "النفط الجديد".</p>
+                
+                <div class="flex flex-col md:flex-row gap-6 items-stretch">
+                    <div class="flex-1 bg-[#f8f9fb] p-6 rounded-xl border border-gray-100 text-center flex flex-col items-center">
+                        <div class="w-12 h-12 bg-[#072f27] text-white rounded-full flex items-center justify-center font-bold mb-4 shadow">1</div>
+                        <h6 class="font-bold text-[#072f27] mb-2 text-sm">البيانات (Data)</h6>
+                        <p class="text-xs text-gray-500">جودة البيانات المدخلة تحدد دقة وجودة المخرجات (GIGO).</p>
+                    </div>
+                    <div class="flex-1 bg-white p-6 rounded-xl border border-[#c5a059] text-center flex flex-col items-center shadow-sm">
+                        <div class="w-12 h-12 bg-[#c5a059] text-white rounded-full flex items-center justify-center font-bold mb-4 shadow">2</div>
+                        <h6 class="font-bold text-[#c5a059] mb-2 text-sm">الخوارزميات (Algorithms)</h6>
+                        <p class="text-xs text-gray-600">المعادلات الرياضية التي تحلل البيانات لاستخراج الأنماط وبناء "النموذج".</p>
+                    </div>
+                    <div class="flex-1 bg-[#f8f9fb] p-6 rounded-xl border border-gray-100 text-center flex flex-col items-center">
+                        <div class="w-12 h-12 bg-[#072f27] text-white rounded-full flex items-center justify-center font-bold mb-4 shadow">3</div>
+                        <h6 class="font-bold text-[#072f27] mb-2 text-sm">الحوسبة (Compute)</h6>
+                        <p class="text-xs text-gray-500">المعالجات والسحابة الإلكترونية لإجراء العمليات الحسابية الضخمة.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="content-day4" class="content-section hidden space-y-6">
+            <div class="grid grid-cols-1 md:grid-cols-5 gap-6">
+                <div class="md:col-span-2 bg-[#072f27] text-white p-8 rounded-2xl shadow-md flex flex-col justify-center">
+                    <h4 class="text-xl font-bold text-[#c5a059] mb-4">الذكاء التوليدي والـ LLMs</h4>
+                    <p class="text-sm text-gray-200 leading-relaxed">النماذج اللغوية الكبيرة (LLMs) هي محور الثورة الحالية. هي لا تحلل البيانات فحسب، بل "تتنبأ" بالكلمة التالية لبناء نصوص، تقارير، وصياغات جديدة كلياً.</p>
+                </div>
+                
+                <div class="md:col-span-3 bg-white p-8 rounded-2xl shadow-sm border border-gray-50">
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="w-1 h-5 bg-[#c5a059] rounded-full"></div>
+                        <h5 class="text-lg font-bold text-[#072f27]">توظيفها في بيئة العمل المؤسساتي</h5>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
+                        <div class="flex items-start gap-3">
+                            <span class="text-[#c5a059] mt-0.5">📌</span>
+                            <p class="text-sm text-gray-600">صياغة المراسلات الرسمية والسياسات الداخلية.</p>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <span class="text-[#c5a059] mt-0.5">📌</span>
+                            <p class="text-sm text-gray-600">تلخيص وتفريغ محاضر الاجتماعات المطولة.</p>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <span class="text-[#c5a059] mt-0.5">📌</span>
+                            <p class="text-sm text-gray-600">تحويل المستندات المعقدة إلى عروض تقديمية.</p>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <span class="text-[#c5a059] mt-0.5">📌</span>
+                            <p class="text-sm text-gray-600">العصف الذهني لدعم متخذي القرار في اللجان.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="content-day5" class="content-section hidden space-y-6">
+            <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-50">
+                <div class="flex items-center gap-2 mb-6">
+                    <div class="w-1 h-5 bg-[#072f27] rounded-full"></div>
+                    <h4 class="text-lg font-bold text-[#072f27]">مختبر الأوامر (Prompt Engineering)</h4>
+                </div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <div class="lg:col-span-1 flex flex-col gap-3">
+                        <button onclick="updatePromptLab(0)" class="text-right p-4 rounded-xl border border-gray-100 bg-[#f8f9fb] hover:border-[#c5a059] focus:border-[#c5a059] focus:bg-white transition-all">
+                            <h6 class="font-bold text-sm text-[#072f27] mb-1">تقمص الأدوار (Role)</h6>
+                            <p class="text-[11px] text-gray-500">تصميم سياسة إدارية</p>
+                        </button>
+                        <button onclick="updatePromptLab(1)" class="text-right p-4 rounded-xl border border-gray-100 bg-[#f8f9fb] hover:border-[#c5a059] focus:border-[#c5a059] focus:bg-white transition-all">
+                            <h6 class="font-bold text-sm text-[#072f27] mb-1">الأوامر التحليلية</h6>
+                            <p class="text-[11px] text-gray-500">تحليل جداول مالية</p>
+                        </button>
+                        <button onclick="updatePromptLab(2)" class="text-right p-4 rounded-xl border border-gray-100 bg-[#f8f9fb] hover:border-[#c5a059] focus:border-[#c5a059] focus:bg-white transition-all">
+                            <h6 class="font-bold text-sm text-[#072f27] mb-1">التلخيص الاستراتيجي</h6>
+                            <p class="text-[11px] text-gray-500">تلخيص التقارير</p>
+                        </button>
+                    </div>
+                    
+                    <div class="lg:col-span-2 bg-[#f8f9fb] p-6 rounded-xl border border-gray-100 flex flex-col justify-center">
+                        <div class="mb-5">
+                            <span class="inline-block bg-red-100 text-red-700 text-[10px] font-bold px-2 py-1 rounded mb-2 uppercase tracking-wide">أمر ضعيف وعام</span>
+                            <p id="prompt-bad" class="text-gray-500 text-sm italic">"اكتب لي سياسة إجازات للموظفين."</p>
+                        </div>
+                        <div class="border-t border-gray-200 my-2 w-10"></div>
+                        <div class="mt-3">
+                            <span class="inline-block bg-[#072f27] text-[#c5a059] text-[10px] font-bold px-2 py-1 rounded mb-2 uppercase tracking-wide">أمر هندسي احترافي</span>
+                            <p id="prompt-good" class="text-[#072f27] text-sm font-semibold leading-relaxed">"تصرف كمدير شؤون قانونية وموارد بشرية محترف. اكتب مسودة سياسة الإجازات السنوية للمؤسسة. القيود: لا تتجاوز صفحتين، النبرة رسمية، استخدم جداول وقوائم نقطية..."</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="content-day6" class="content-section hidden space-y-6">
+            <div class="bg-red-50 border-r-4 border-red-500 p-6 rounded-2xl flex gap-4 items-start shadow-sm">
+                <span class="text-2xl mt-1">⚠️</span>
+                <div>
+                    <h4 class="text-red-800 font-bold text-lg mb-1">الخط الأحمر: أمن البيانات والسيادة</h4>
+                    <p class="text-red-700 text-sm leading-relaxed max-w-3xl">أنت المسؤول الأول عن أي بيانات يتم رفعها للنماذج العامة. تسريب الميزانيات أو بيانات الموظفين الشخصية أو الملفات الحكومية غير المصرح بها يعد خطأً جسيماً يعرض المؤسسة للخطر.</p>
+                </div>
+            </div>
+
+            <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-50">
+                <div class="flex items-center gap-2 mb-6">
+                    <div class="w-1 h-5 bg-[#c5a059] rounded-full"></div>
+                    <h4 class="text-lg font-bold text-[#072f27]">مصفوفة التدقيق لسياسات الاستخدام الآمن</h4>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="p-4 rounded-xl flex items-start gap-3 bg-[#f8f9fb] border border-gray-100">
+                        <div class="w-6 h-6 rounded-full bg-[#072f27] text-white flex items-center justify-center font-bold text-xs flex-shrink-0 mt-0.5">1</div>
+                        <p class="font-medium text-sm text-gray-700 leading-relaxed">منع رفع البيانات الحساسة والأرقام الوطنية نهائياً.</p>
+                    </div>
+                    <div class="p-4 rounded-xl flex items-start gap-3 bg-[#f8f9fb] border border-gray-100">
+                        <div class="w-6 h-6 rounded-full bg-[#072f27] text-white flex items-center justify-center font-bold text-xs flex-shrink-0 mt-0.5">2</div>
+                        <p class="font-medium text-sm text-gray-700 leading-relaxed">تعطيل سجل التدريب (Data Training) في إعدادات النماذج.</p>
+                    </div>
+                    <div class="p-4 rounded-xl flex items-start gap-3 bg-[#f8f9fb] border border-gray-100">
+                        <div class="w-6 h-6 rounded-full bg-[#072f27] text-white flex items-center justify-center font-bold text-xs flex-shrink-0 mt-0.5">3</div>
+                        <p class="font-medium text-sm text-gray-700 leading-relaxed">المراجعة البشرية الإلزامية (HITL) قبل اعتماد أي مخرج.</p>
+                    </div>
+                    <div class="p-4 rounded-xl flex items-start gap-3 bg-[#f8f9fb] border border-gray-100">
+                        <div class="w-6 h-6 rounded-full bg-[#072f27] text-white flex items-center justify-center font-bold text-xs flex-shrink-0 mt-0.5">4</div>
+                        <p class="font-medium text-sm text-gray-700 leading-relaxed">التدقيق في التواريخ والمراجع لتجنب "الهلوسة التقنية".</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="content-tools" class="content-section hidden space-y-6">
+            <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-50">
+                <div class="flex flex-col md:flex-row items-center justify-between mb-8 gap-4 border-b border-gray-100 pb-6">
+                    <div class="flex items-center gap-2">
+                        <div class="w-1 h-6 bg-[#072f27] rounded-full"></div>
+                        <h5 class="font-bold text-[#072f27] text-xl">قاموس المصطلحات الفنية</h5>
+                    </div>
+                    <input type="text" id="glossarySearch" placeholder="🔍 ابحث عن مصطلح..." class="px-4 py-2 bg-[#f8f9fb] border border-gray-200 rounded-xl text-sm w-full md:w-72 focus:outline-none focus:border-[#c5a059] transition-colors" onkeyup="filterGlossary()">
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" id="glossaryGrid">
+                    </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        const sectionsData = {
+            'home': { title: 'الرئيسية والمنهجية', subtitle: 'أساسيات استخدام الذكاء الاصطناعي' },
+            'day1': { title: 'اليوم 1: مدخل في الذكاء الاصطناعي', subtitle: 'مفاهيم أساسية وتطور التقنية' },
+            'day2': { title: 'اليوم 2: أنواع الذكاء الاصطناعي', subtitle: 'ولمحة عن التعلم الآلي والتعلم العميق' },
+            'day3': { title: 'اليوم 3: التكوين الهندسي للأنظمة', subtitle: 'البنية التحتية، البيانات، والخوارزميات' },
+            'day4': { title: 'اليوم 4: الذكاء التوليدي و LLMs', subtitle: 'توظيف النماذج اللغوية في بيئة العمل المؤسساتي' },
+            'day5': { title: 'اليوم 5: تطبيق عملي على الأدوات', subtitle: 'هندسة الأوامر ومنصات الذكاء التوليدي' },
+            'day6': { title: 'اليوم 6: أخلاقيات وحوكمة الذكاء الاصطناعي', subtitle: 'الاستخدام الآمن والمسؤول في المؤسسات' },
+            'tools': { title: 'مكتبة الأدوات والقاموس', subtitle: 'دليلك المرجعي الشامل للمصطلحات' }
+        };
+
+        const prompts = [
+            { bad: '"اكتب لي سياسة إجازات للموظفين."', good: '"تصرف كمدير شؤون قانونية وموارد بشرية محترف. اكتب مسودة سياسة الإجازات السنوية والمرضية لمؤسسة تلتزم بقانون العمل. القيود: لا تتجاوز صفحتين، النبرة رسمية ورصينة، استخدم جداول. الأقسام المطلوبة: شروط التقديم، المدد، آلية الموافقة."' },
+            { bad: '"حلل هذا الجدول المالي واستخرج النتائج."', good: '"بصفتك مستشاراً مالياً خبيراً. قم بتحليل هذا الجدول المالي واستخرج: 1. أعلى 3 بنود صرف. 2. مؤشرات الهدر المالي غير المبرر. 3. 5 توصيات عملية لتقليص النفقات بنسبة 15%. صغ النتائج في جدول مقارنة واضح ونظيف."' },
+            { bad: '"لخص لي هذا التقرير الطويل."', good: '"اقرأ هذا التقرير واستخرج منه فقط: 1. القرارات الاستراتيجية التي تتطلب توقيع المدير العام. 2. التهديدات الثلاثة الكبرى في الربع القادم. 3. جدول زمني للتنفيذ المقترح. لخص كل نقطة في جملة واحدة مكثفة ومباشرة."' }
+        ];
+
+        const glossary = [
+            { ar: 'الذكاء الاصطناعي التوليدي', en: 'Generative AI', desc: 'أنظمة قادرة على ابتكار نصوص وصور فريدة تماثل الإنتاج البشري بناءً على البيانات.' },
+            { ar: 'هندسة الأوامر', en: 'Prompt Engineering', desc: 'فن صياغة المدخلات النصية بدقة للحصول على أفضل المخرجات من النماذج اللغوية.' },
+            { ar: 'الهلوسة التقنية', en: 'Hallucination', desc: 'قيام نموذج الذكاء الاصطناعي بابتكار معلومات أو مراجع خاطئة تبدو وكأنها حقيقية.' },
+            { ar: 'تعلم الآلة', en: 'Machine Learning', desc: 'قدرة البرمجيات على دراسة الأنماط من البيانات وتحسين أدائها دون برمجة صريحة.' },
+            { ar: 'النماذج اللغوية الكبيرة', en: 'LLMs', desc: 'نماذج مدربة على كميات ضخمة من النصوص لفهم وتوليد اللغة البشرية (مثل ChatGPT).' }
+        ];
+
+        function showSection(id) {
+            document.querySelectorAll('.content-section').forEach(sec => {
+                sec.classList.add('hidden');
+                sec.classList.remove('fade-enter');
+            });
+            
+            document.querySelectorAll('.nav-link').forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            const targetSection = document.getElementById(`content-${id}`);
+            targetSection.classList.remove('hidden');
+            setTimeout(() => targetSection.classList.add('fade-enter'), 10);
+
+            document.getElementById(`nav-${id}`).classList.add('active');
+            document.getElementById('current-title').innerText = sectionsData[id].title;
+            document.getElementById('current-subtitle').innerText = sectionsData[id].subtitle;
+        }
+
+        function updatePromptLab(index) {
+            document.getElementById('prompt-bad').innerText = prompts[index].bad;
+            
+            const goodPrompt = document.getElementById('prompt-good');
+            goodPrompt.style.opacity = 0;
+            setTimeout(() => {
+                goodPrompt.innerText = prompts[index].good;
+                goodPrompt.style.opacity = 1;
+                goodPrompt.style.transition = "opacity 0.3s ease";
+            }, 150);
+        }
+
+        function initGlossary() {
+            const grid = document.getElementById('glossaryGrid');
+            grid.innerHTML = glossary.map(item => `
+                <div class="glossary-item bg-[#f8f9fb] p-5 rounded-xl border border-gray-100 hover:border-[#c5a059] transition-all">
+                    <h6 class="font-bold text-[#072f27] text-sm mb-1">${item.ar}</h6>
+                    <span class="text-[10px] text-[#c5a059] font-bold uppercase tracking-widest block mb-2 text-left dir-ltr">${item.en}</span>
+                    <p class="text-xs text-gray-500 leading-relaxed">${item.desc}</p>
+                </div>
+            `).join('');
+        }
+
+        function filterGlossary() {
+            const query = document.getElementById('glossarySearch').value.toLowerCase();
+            document.querySelectorAll('.glossary-item').forEach(item => {
+                const text = item.innerText.toLowerCase();
+                item.style.display = text.includes(query) ? 'block' : 'none';
+            });
+        }
+
+        window.onload = () => {
+            initGlossary();
+        };
+    </script>
+</body>
+</html>
